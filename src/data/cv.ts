@@ -61,7 +61,7 @@ export const experience = [
         period: 'Aug 2023 – Aug 2024',
         bullets: [
           'Parameterised Terraform modules with Terragrunt so onboarding a new customer was a single apply — no env duplication.',
-          'Hardened security posture with least-privilege IAM, Cilium network policies, and image scanning in CI.',
+          'Hardened security posture with least-privilege IAM, network policies, and image scanning in CI.',
           'Wrote runbooks and internal docs and paired with developers so product teams could self-serve on the platform instead of filing tickets.',
         ],
       },
