@@ -1,8 +1,8 @@
 export const hero = {
-  title: 'Senior Platform & AI Engineer',
+  title: 'Lead Platform Engineer',
   firstName: 'Tadas',
   lastName: 'Juška',
-  bio: "DevOps, SRE, and Platform engineer with 10+ years of experience in multi-cloud infrastructure and AI-enabled systems across AWS, GCP, and Azure. Focused on Kubernetes, GitOps, IaC, zero-trust networking, and shipping production-grade agentic systems and MCP integrations that expose real system context to LLMs.",
+  bio: "Platform engineer with 10+ years of experience building multi-cloud infrastructure and AI-enabled systems across AWS, GCP, and Azure. Hands-on first, leading by example and guiding the team on architecture and delivery. Focused on Kubernetes, GitOps, IaC, zero-trust networking, and shipping production-grade agentic systems and MCP integrations that expose real system context to LLMs.",
   email: 'tadas@juska.it',
   siteUrl: 'cv.juska.it',
   github: 'https://github.com/TadasJuska',
@@ -20,61 +20,74 @@ export const skills = [
   { category: 'Observability', items: ['Prometheus', 'Grafana', 'Loki', 'OpenTelemetry', 'SigNoz', 'Sentry', 'Elasticsearch', 'Kibana', 'Zabbix', 'Icinga2'] },
   { category: 'Security', items: ['Trivy', 'Aikido', 'Vault', 'OpenBao', 'mTLS', 'SPIFFE/SPIRE', 'Cloudflare Zero Trust'] },
   { category: 'Networking', items: ['eBPF', 'WireGuard', 'VPN', 'Traefik', 'Nginx', 'Envoy', 'Istio'] },
-  { category: 'Data & Messaging', items: ['PostgreSQL', 'MySQL', 'Redis', 'RabbitMQ', 'Kafka', 'Zookeeper', 'Apache Solr', 'Oracle DB', 'Elasticsearch'] },
+  { category: 'Data & Messaging', items: ['PostgreSQL', 'MySQL', 'Vitess', 'Redis', 'RabbitMQ', 'Kafka', 'Zookeeper', 'Apache Solr', 'Oracle DB', 'Elasticsearch'] },
   { category: 'AI & Agents', items: ['LLMs', 'AI agents', 'MCP', 'AIOps', 'AI-assisted incident response', 'Agentic PR review', 'CodeRabbit', 'Codex', 'OpenCode', 'OpenClaw', 'RTK', 'Headroom'] },
   { category: 'Languages', items: ['Python', 'Go', 'Bash', 'TypeScript', 'SQL', 'PromQL', 'HCL', 'YAML'] },
 ];
 
 export const experience = [
   {
-    title: 'Senior DevOps Engineer',
+    title: 'Lead Platform Engineer',
     company: 'SameSystem',
     location: 'Lithuania',
     employment: 'Full-time · Hybrid',
     period: 'Aug 2026 – Present',
     bullets: [
+      'Leading a complex MySQL sharding project for the Ruby platform, designing a Vitess architecture to scale a large database',
       'Built the OpenTelemetry observability platform on SigNoz from scratch and onboarded the logs, traces, and metrics the teams needed into it',
       'Introduced status.samesystem.com, a customer-facing status page that did not exist before, backed by monitoring and Playwright browser checks of critical systems, managed with Terraform and run from GitHub Actions as automated tests before every frontend release',
     ],
   },
   {
-    title: 'Senior DevSecOps Engineer',
+    title: 'Senior → Staff DevSecOps Engineer',
     company: 'Wise',
     location: 'Iceland',
     employment: 'Contract · Remote',
     period: 'Aug 2023 – Aug 2026',
     summary: 'Owned the platform end to end. Networking, cloud infrastructure, Kubernetes, and the delivery pipeline for every product team.',
-    bullets: [
-      'Re-architected the Kubernetes data plane: replaced kube-proxy with eBPF-based Cilium CNI, introduced an Envoy API gateway, and rolled out zero-trust encryption with WireGuard + ztunnel across all production clusters.',
-      'Led the CI/CD migration from Jenkins to GitHub Actions and a GitOps model with ArgoCD + Kargo, moving releases from manual, ticket-driven deploys to promoted, auditable pipelines.',
-      'Reduced AWS spend by about 30%. Moved provisioning to Karpenter with Spot capacity and consolidation, migrated workloads to Graviton/ARM64, bought Savings Plans, and scaled non-prod down outside working hours. Also switched to distroless multi-stage images, routed traffic through VPC endpoints to cut data transfer costs, and added ECR lifecycle policies.',
-      'Parameterised Terraform modules with Terragrunt so onboarding a new customer was a single apply — no env duplication.',
-      'Modernised the observability platform end to end — migrated legacy Prometheus deployments to the Prometheus Operator, codified Grafana dashboards and Alertmanager routing as code, re-engineered the Fluentd → Elasticsearch → Kibana log pipeline for structured logging and lifecycle retention, and integrated Sentry across all services, giving every team one source of truth for metrics, logs, and errors.',
-      'Hardened security posture with least-privilege IAM, Cilium network policies, and image scanning in CI.',
-      'Wrote runbooks and internal docs and paired with developers so product teams could self-serve on the platform instead of filing tickets.',
+    clients: [
+      {
+        name: 'Staff DevSecOps Engineer',
+        period: 'Aug 2024 – Aug 2026',
+        bullets: [
+          'Re-architected the Kubernetes data plane: replaced kube-proxy with eBPF-based Cilium CNI, introduced an Envoy API gateway, and rolled out zero-trust encryption with WireGuard + ztunnel across all production clusters.',
+          'Led the CI/CD migration from Jenkins to GitHub Actions and a GitOps model with ArgoCD + Kargo, moving releases from manual, ticket-driven deploys to promoted, auditable pipelines.',
+          'Reduced AWS spend by about 30%. Moved provisioning to Karpenter with Spot capacity and consolidation, migrated workloads to Graviton/ARM64, bought Savings Plans, and scaled non-prod down outside working hours. Also switched to distroless multi-stage images, routed traffic through VPC endpoints to cut data transfer costs, and added ECR lifecycle policies.',
+          'Modernised the observability platform end to end — migrated legacy Prometheus deployments to the Prometheus Operator, codified Grafana dashboards and Alertmanager routing as code, re-engineered the Fluentd → Elasticsearch → Kibana log pipeline for structured logging and lifecycle retention, and integrated Sentry across all services, giving every team one source of truth for metrics, logs, and errors.',
+        ],
+      },
+      {
+        name: 'Senior DevSecOps Engineer',
+        period: 'Aug 2023 – Aug 2024',
+        bullets: [
+          'Parameterised Terraform modules with Terragrunt so onboarding a new customer was a single apply — no env duplication.',
+          'Hardened security posture with least-privilege IAM, Cilium network policies, and image scanning in CI.',
+          'Wrote runbooks and internal docs and paired with developers so product teams could self-serve on the platform instead of filing tickets.',
+        ],
+      },
     ],
   },
   {
-    title: 'Infrastructure Engineer → Senior Infrastructure Engineer',
+    title: 'Senior → Lead Infrastructure Engineer',
     company: 'Swedbank',
     location: 'Sweden',
     employment: 'Full-time · Hybrid',
     period: 'Apr 2018 – Aug 2023',
     clients: [
       {
-        name: 'Senior Infrastructure Engineer',
+        name: 'Lead Infrastructure Engineer',
         period: 'Jun 2020 – Aug 2023',
         bullets: [
+          'Led 4 engineers on platform architecture and delivery.',
+          'Owned TLS, LDAP, Kerberos, NTLM, and SSO. Led external security audits and coordinated remediation across partner teams.',
           'Operated a card data platform processing about 10M files per day for internal and external banking channels.',
           'Ran a containerd-based container environment for Java services, cron jobs, APIs, data lakes, and message queues.',
-          'Led 4 engineers on platform architecture and delivery.',
           'Introduced Terraform and Ansible to a bank with no IaC, automating deployments and making scale-up low-maintenance.',
-          'Owned TLS, LDAP, Kerberos, NTLM, and SSO. Led external security audits and coordinated remediation across partner teams.',
           'Built Zabbix with push/pull monitoring and incident-level triggers that paged on-call automatically.',
         ],
       },
       {
-        name: 'Infrastructure Engineer',
+        name: 'Senior Infrastructure Engineer',
         period: 'Apr 2018 – Jun 2020',
         bullets: [
           'Managed Linux and Windows server patching, vulnerability remediation, and network security.',
@@ -165,10 +178,9 @@ export const certifications = [
   { name: 'Certified Kubernetes Administrator (CKA)', issuer: 'The Linux Foundation', issued: 'Feb 2024' },
   { name: 'Azure Architect Design (AZ-301)', issuer: 'Microsoft', issued: 'May 2020' },
   { name: 'Agile Expert Certificate of Proficiency', issuer: 'Swedbank', issued: 'Apr 2020' },
-  { name: 'Atlassian Certified Jira Administrator', issuer: 'Atlassian', issued: 'Jul 2018' },
+  { name: 'Red Hat Certified System Administrator (RHCSA)', issuer: 'Red Hat', issued: '2020' },
   { name: 'CompTIA A+', issuer: 'Linux Academy', issued: 'Apr 2018' },
   { name: 'Cyberoam Certified Network & Security Professional', issuer: 'Cyberoam', issued: 'May 2016' },
-  { name: 'ECDL', issuer: 'United Latino Students Association', issued: 'Feb 2014' },
 ];
 
 export const education = [
