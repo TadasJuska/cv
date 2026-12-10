@@ -2,6 +2,7 @@
 import { hero, skills, experience, certifications, education } from '../data/cv';
 
 const fullName = `${hero.firstName} ${hero.lastName}`;
+const pdfName = `${fullName} CV.pdf`;
 
 // One-page constraint: collapse the oldest role to a single summary line and keep only the latest position of the role before it.
 const resumeExperience = experience.map((role, i) => {
@@ -24,16 +25,13 @@ const resumeExperience = experience.map((role, i) => {
     <meta name="description" content={`${fullName} — ${hero.title}. One-page CV.`} />
   </head>
   <body>
-    <button id="dl-pdf" type="button" class="no-print print-btn" title="Opens the print dialog — choose 'Save as PDF'">
+    <a href="/resume.pdf" download={pdfName} class="no-print print-btn" title="Download the one-page CV as a PDF">
       <svg class="dl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 15V3m0 12-4-4m4 4 4-4"/>
         <path d="M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/>
       </svg>
-      <svg class="dl-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
-      </svg>
-      <span class="dl-text">Save as PDF</span>
-    </button>
+      <span class="dl-text">Download PDF</span>
+    </a>
 
     <main class="page">
       <header class="head">
@@ -280,17 +278,13 @@ const resumeExperience = experience.map((role, i) => {
         padding: 0.55rem 1rem;
         font: inherit;
         font-weight: 700;
+        text-decoration: none;
         cursor: pointer;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
         transition: background 0.15s, box-shadow 0.15s, opacity 0.15s;
       }
       .print-btn:hover { background: #000; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28); }
-      .print-btn:disabled { opacity: 0.7; cursor: progress; }
-      .dl-icon, .dl-spinner { width: 14px; height: 14px; flex: none; }
-      .dl-spinner { display: none; animation: dl-spin 0.7s linear infinite; }
-      .print-btn.is-loading .dl-icon { display: none; }
-      .print-btn.is-loading .dl-spinner { display: inline; }
-      @keyframes dl-spin { to { transform: rotate(360deg); } }
+      .dl-icon { width: 14px; height: 14px; flex: none; }
 
       @media screen and (max-width: 640px) {
         html, body { font-size: 13px; }
@@ -330,25 +324,5 @@ const resumeExperience = experience.map((role, i) => {
         * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       }
     </style>
-
-    <script>
-      const btn = document.getElementById('dl-pdf') as HTMLButtonElement | null;
-      const text = btn?.querySelector('.dl-text');
-      const reset = () => {
-        if (!btn || !text) return;
-        btn.classList.remove('is-loading');
-        text.textContent = 'Save as PDF';
-        btn.disabled = false;
-      };
-      btn?.addEventListener('click', () => {
-        if (!btn || !text) return;
-        btn.classList.add('is-loading');
-        text.textContent = 'Preparing…';
-        btn.disabled = true;
-        // Let the spinner paint before the (blocking) print dialog opens.
-        setTimeout(() => window.print(), 80);
-      });
-      window.addEventListener('afterprint', reset);
-    </script>
   </body>
 </html>

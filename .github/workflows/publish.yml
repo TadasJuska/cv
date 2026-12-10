@@ -17,6 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Build image and verify the one-page resume PDF
+        run: docker build -t cv:check .
 
   scan:
     runs-on: ubuntu-latest
