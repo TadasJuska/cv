@@ -44,7 +44,6 @@ export const experience = [
     location: 'Iceland',
     employment: 'Contract · Remote',
     period: 'Aug 2023 – Aug 2026',
-    summary: 'Owned the platform end to end. Networking, cloud infrastructure, Kubernetes, and the delivery pipeline for every product team.',
     clients: [
       {
         name: 'Staff DevSecOps Engineer',
@@ -60,6 +59,7 @@ export const experience = [
         name: 'Senior DevSecOps Engineer',
         period: 'Aug 2023 – Aug 2024',
         bullets: [
+          'Owned the platform end to end. Networking, cloud infrastructure, Kubernetes, and the delivery pipeline for every product team.',
           'Parameterised Terraform modules with Terragrunt so onboarding a new customer was a single apply — no env duplication.',
           'Hardened security posture with least-privilege IAM, network policies, and image scanning in CI.',
           'Wrote runbooks and internal docs and paired with developers so product teams could self-serve on the platform instead of filing tickets.',
