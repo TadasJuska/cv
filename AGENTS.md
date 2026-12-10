@@ -6,7 +6,8 @@
 ## Key Files
 - `src/data/cv.ts` — main data source: bio, skills, experience, education, certifications
 - `src/pages/index.astro` — main website page
-- `src/pages/resume.astro` — printable resume page
+- `src/pages/resume.astro` — printable resume page, source of the downloadable PDF
+- `scripts/pdf.mjs` — renders `/resume` to `dist/resume.pdf` with headless Chromium and fails unless it is exactly one page
 - `src/layouts/Layout.astro` — base layout with SEO/metadata
 - `public/` — static assets (fonts, images, PDFs)
 
@@ -25,6 +26,7 @@
 ## Commands
 - `npm run dev` — local dev server
 - `npm run build` — production build
+- `npm run pdf` — generate `dist/resume.pdf` from the built site (needs Chrome or Chromium, override with `CHROME_BIN`); the Docker build runs it
 - Preview: `npm run build && npm run preview`
 - Docker: `docker compose up -d --build`
 
